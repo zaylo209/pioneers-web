@@ -1,11 +1,11 @@
 {
-  "name": "Pioneers Academy",
-  "short_name": "Pioneers",
+  "name": "pioneers_app",
+  "short_name": "pioneers_app",
   "start_url": "/pioneers-web/",
   "display": "standalone",
-  "background_color": "#CFE3F2",
-  "theme_color": "#2E6C94",
-  "description": "Pioneers Academy app",
+  "background_color": "#0175C2",
+  "theme_color": "#0175C2",
+  "description": "A new Flutter project.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
