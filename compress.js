@@ -27,6 +27,18 @@
         'video/webm'
     ];
 
+    // A File with an invalid or empty type is refused by some WebKit builds, so
+    // the type always comes from the file name.
+    function typeFor(name, fallback) {
+        var n = (name || '').toLowerCase();
+        if (n.endsWith('.mov') || n.endsWith('.qt')) return 'video/quicktime';
+        if (n.endsWith('.mp4') || n.endsWith('.m4v')) return 'video/mp4';
+        if (n.endsWith('.webm')) return 'video/webm';
+        if (n.endsWith('.3gp')) return 'video/3gpp';
+        if (fallback && fallback.indexOf('*') === -1 && fallback.length > 2) return fallback;
+        return 'video/mp4';
+    }
+
     var sharedAudio = null;
 
     // Called from Dart on the pick tap, while the gesture is still live. iOS
@@ -141,7 +153,8 @@
             };
             video.onerror = function () {
                 cleanup();
-                reject(new Error('cannot-read'));
+                var code = video.error && video.error.code ? video.error.code : 0;
+                reject(new Error('load-' + code));
             };
         });
     }
@@ -274,21 +287,8 @@
     // Called from Dart. Returns { data: Uint8Array, note: string, ... } where data
     // is what to upload: the compressed bytes when they are smaller and sound,
     // otherwise the original bytes untouched.
-    window.pioneersCompress = function (rawBytes, name, mime, onProgress) {
-        var originalBytes = rawBytes instanceof Uint8Array ? rawBytes : new Uint8Array(rawBytes);
-        var progress = typeof onProgress === 'function' ? onProgress : function () {};
-        var file = new File([originalBytes], name || 'clip.mp4', { type: mime || 'video/mp4' });
-        var result = {
-            data: originalBytes,
-            originalBytes: originalBytes.length,
-            compressedBytes: 0,
-            keptOriginal: true,
-            note: 'not-attempted',
-            width: 0,
-            height: 0,
-            attempts: 0
-        };
-
+    // The work itself, shared by both entry points.
+    function runCompression(file, progress, result) {
         var usable = usableMimes();
         if (!usable.length || typeof MediaRecorder === 'undefined') {
             result.note = 'no-recorder';
@@ -392,6 +392,45 @@
             return result;
         })['then'](function (r) {
             if (prepared) prepared.cleanup();
+            return r;
+        });
+    }
+
+    function emptyResult(size) {
+        return {
+            data: new Uint8Array(0),
+            originalBytes: size,
+            compressedBytes: 0,
+            keptOriginal: true,
+            note: 'not-attempted',
+            width: 0,
+            height: 0,
+            attempts: 0
+        };
+    }
+
+    // Bytes handed over from Dart. Kept for small clips and as a fallback.
+    window.pioneersCompress = function (rawBytes, name, mime, onProgress) {
+        var bytes = rawBytes instanceof Uint8Array ? rawBytes : new Uint8Array(rawBytes);
+        var file = new File([bytes], name || 'clip.mp4', { type: typeFor(name, mime) });
+        var result = emptyResult(bytes.length);
+        return runCompression(file, typeof onProgress === 'function' ? onProgress : function () {}, result);
+    };
+
+    // The browser reads the picked file itself from its own blob URL, so a big
+    // clip is never copied a second time through Dart into JS. On iOS that extra
+    // copy is exactly what a 37 MB clip cannot afford.
+    window.pioneersCompressUrl = function (url, name, mime, onProgress) {
+        var progress = typeof onProgress === 'function' ? onProgress : function () {};
+        return fetch(url).then(function (r) {
+            if (!r.ok) throw new Error('fetch-' + r.status);
+            return r.blob();
+        }).then(function (blob) {
+            var file = new File([blob], name || 'clip.mp4', { type: typeFor(name, mime) });
+            return runCompression(file, progress, emptyResult(file.size));
+        })['catch'](function (e) {
+            var r = emptyResult(0);
+            r.note = 'failed:' + ((e && e.message) || 'fetch-failed');
             return r;
         });
     };
