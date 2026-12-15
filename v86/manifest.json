@@ -1,7 +1,7 @@
 {
   "name": "Pioneers Academy",
   "short_name": "Pioneers",
-  "start_url": "/pioneers-web/v85/",
+  "start_url": "/pioneers-web/",
   "display": "standalone",
   "background_color": "#15273B",
   "theme_color": "#15273B",
@@ -32,5 +32,5 @@
       "purpose": "maskable"
     }
   ],
-  "scope": "/pioneers-web/v85/"
+  "scope": "/pioneers-web/"
 }
