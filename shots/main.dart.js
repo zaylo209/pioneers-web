@@ -37546,7 +37546,7 @@ b4g:function b4g(a){this.a=a},
 b4p:function b4p(a){this.a=a},
 b4o:function b4o(a){this.a=a},
 Vq:function Vq(){},
-bLx(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d=null,c="supervisor",b="specialist"
+bLx(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=null,b="supervisor",a="specialist"
 $.BY=new B.b7I()
 s=B.bl3().gaeY()
 r=s.h(0,"s")
@@ -37555,23 +37555,23 @@ q=s.h(0,"mode")
 if(q==null)q="dark"
 switch(r){case"attendance":p=A.bIb
 break
-case"staffop":p=B.b63(1,c)
+case"staffop":p=B.b63(1,b)
 break
-case"specialistop":p=B.b63(1,b)
+case"specialistop":p=B.b63(1,a)
 break
 case"parentop":p=B.bno(1)
 break
 case"parenthome":p=s.h(0,"tab")
-p=B.hJ(p==null?"4":p,d)
-p=new B.Kb(!0,p==null?4:p,d)
+p=B.hJ(p==null?"4":p,c)
+p=new B.Kb(!0,p==null?4:p,c)
 break
-case"notif":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.ez9),d,new B.dc(B.e7(B.b([new B.LH(A.dTz,d)],t.p),A.bs,d,A.ap,!1),d),d)
+case"notif":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.ez9),c,new B.dc(B.e7(B.b([new B.LH(A.dTz,c)],t.p),A.bs,c,A.ap,!1),c),c)
 break
-case"staffhome":p=B.bnE(b)
+case"staffhome":p=B.bnE(a)
 break
 case"nannyop":p=B.bnj()
 break
-case"suphome":p=B.bnE(c)
+case"suphome":p=B.bnE(b)
 break
 case"managerhome":p=B.bII()
 break
@@ -37593,7 +37593,7 @@ case"opreq":p=A.em3
 break
 case"opreqrej":p=A.em4
 break
-case"opbar":p=B.b63(1,c)
+case"opbar":p=B.b63(1,b)
 break
 case"parentnotes":p=B.bno(1)
 break
@@ -37603,9 +37603,9 @@ case"videobudget":p=A.eCj
 break
 case"videosparent":p=B.bJy()
 break
-case"staffpop":p=B.b63(1,c)
+case"staffpop":p=B.b63(1,b)
 break
-case"departures":p=B.bmR(c)
+case"departures":p=B.bmR(b)
 break
 case"depnanny":p=B.bmR("nanny")
 break
@@ -37615,11 +37615,11 @@ case"monitor":p=A.ekI
 break
 case"monthly":p=A.ekM
 break
-case"parentpage":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.qf),d,new B.dc(new B.tY(!0,!0,0,d),d),d)
+case"parentpage":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.qf),c,new B.dc(new B.tY(!0,!0,0,c),c),c)
 break
-case"parentratings":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.qf),d,new B.dc(new B.tY(!0,!0,2,d),d),d)
+case"parentratings":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.qf),c,new B.dc(new B.tY(!0,!0,2,c),c),c)
 break
-case"parentpagepending":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.qf),d,new B.dc(new B.tY(!0,!1,0,d),d),d)
+case"parentpagepending":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.qf),c,new B.dc(new B.tY(!0,!1,0,c),c),c)
 break
 case"qalive":p=A.bIz
 break
@@ -37641,11 +37641,11 @@ case"vacts":p=A.bIx
 break
 case"childacts":p=A.bIt
 break
-case"actsedit":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.x5),d,new B.dc(B.aGo(!0,"demo-1",!0,"session_activity_edits","\u0627\u0644\u0623\u0646\u0634\u0637\u0629","activity",d,d,!0,d),d),d)
+case"actsedit":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.x5),c,new B.dc(B.aGo(!0,"demo-1",!0,"session_activity_edits","\u0627\u0644\u0623\u0646\u0634\u0637\u0629","activity",c,c,!0,c),c),c)
 break
-case"goalsedit":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.x5),d,new B.dc(B.aGo(!0,"demo-1",!0,"session_goal_edits","\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u062c\u0644\u0633\u0627\u062a","goal",d,d,!0,d),d),d)
+case"goalsedit":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.x5),c,new B.dc(B.aGo(!0,"demo-1",!0,"session_goal_edits","\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u062c\u0644\u0633\u0627\u062a","goal",c,c,!0,c),c),c)
 break
-case"childedit":p=B.dx(B.e3(d,d,A.M,d,d,A.J,d,d,d,A.x5),d,new B.dc(B.e7(A.efy,A.bs,d,A.ap,!1),d),d)
+case"childedit":p=B.dx(B.e3(c,c,A.M,c,c,A.J,c,c,c,A.x5),c,new B.dc(B.e7(A.efy,A.bs,c,A.ap,!1),c),c)
 break
 case"resultdialog":p=A.eE6
 break
@@ -37658,36 +37658,37 @@ break
 case"monitordetail":p=A.ekH
 break
 default:p=A.erX
-break}if($.ag==null){o=t.GA
-n=B.b([],o)
-o=B.b([],o)
-m=$.aE
-l=B.b([],t.hh)
-k=$.ak()
-j=B.b([],t.Jh)
-i=B.al(7,d,!1,t.tD)
-h=t.S
-g=t.j1
-h=new B.a6M(d,d,!1,d,$,n,o,!0,new B.bs(new B.aw(m,t.d),t.gR),!1,d,!1,$,$,d,$,$,$,B.y(t.K,t.Ju),!1,0,!1,$,new B.bK(l,t.Xx),0,d,$,$,new B.afA(B.aD(t.M)),$,$,$,new B.cy(d,k,t.Yv),$,d,d,j,d,B.bJR(),new B.a_i(B.bJQ(),i,t.G7),!1,0,B.y(h,t.h1),B.ff(h),B.b([],g),B.b([],g),d,!1,A.hD,!0,!1,d,A.aw,A.aw,d,0,d,!1,d,d,0,B.le(d,t.qL),new B.aBo(B.y(h,t.rr),B.y(t.Ld,t.iD)),new B.asC(B.y(h,t.cK)),new B.aBr(),B.y(h,t.Fn),$,!1,A.bLA)
-h.jS()
-h.amO()}o=$.ag
-o.toString
-n=$.by().gei().b
-m=t.e8
-if(m.a(n.h(0,0))==null)B.a4(B.ar('The app requested a view, but the platform did not provide one.\nThis is likely because the app called `runApp` to render its root widget, which expects the platform to provide a default view to render into (the "implicit" view).\nHowever, the platform likely has multi-view mode enabled, which does not create this default "implicit" view.\nTry using `runWidget` instead of `runApp` to start your app.\n`runWidget` allows you to provide a `View` widget, without requiring a default view.\nSee: https://flutter.dev/to/web-multiview-runwidget'))
-l=m.a(n.h(0,0))
-l.toString
-k=o.gL8()
-f=o.CW$
-if(f===$){n=m.a(n.h(0,0))
+break}o=r==="signin"||r==="signup"
+if($.ag==null){n=t.GA
+m=B.b([],n)
+n=B.b([],n)
+l=$.aE
+k=B.b([],t.hh)
+j=$.ak()
+i=B.b([],t.Jh)
+h=B.al(7,c,!1,t.tD)
+g=t.S
+f=t.j1
+g=new B.a6M(c,c,!1,c,$,m,n,!0,new B.bs(new B.aw(l,t.d),t.gR),!1,c,!1,$,$,c,$,$,$,B.y(t.K,t.Ju),!1,0,!1,$,new B.bK(k,t.Xx),0,c,$,$,new B.afA(B.aD(t.M)),$,$,$,new B.cy(c,j,t.Yv),$,c,c,i,c,B.bJR(),new B.a_i(B.bJQ(),h,t.G7),!1,0,B.y(g,t.h1),B.ff(g),B.b([],f),B.b([],f),c,!1,A.hD,!0,!1,c,A.aw,A.aw,c,0,c,!1,c,c,0,B.le(c,t.qL),new B.aBo(B.y(g,t.rr),B.y(t.Ld,t.iD)),new B.asC(B.y(g,t.cK)),new B.aBr(),B.y(g,t.Fn),$,!1,A.bLA)
+g.jS()
+g.amO()}n=$.ag
 n.toString
-e=new B.aec(A.az,n,d,B.aA(t.T))
-e.b4()
-e.aon(d,d,n)
-o.CW$!==$&&B.aI()
-o.CW$=e
-f=e}o.ahA(new B.PA(l,new B.aeX(p,q!=="light",d),k,f,d))
-o.Xz()},
+m=$.by().gei().b
+l=t.e8
+if(l.a(m.h(0,0))==null)B.a4(B.ar('The app requested a view, but the platform did not provide one.\nThis is likely because the app called `runApp` to render its root widget, which expects the platform to provide a default view to render into (the "implicit" view).\nHowever, the platform likely has multi-view mode enabled, which does not create this default "implicit" view.\nTry using `runWidget` instead of `runApp` to start your app.\n`runWidget` allows you to provide a `View` widget, without requiring a default view.\nSee: https://flutter.dev/to/web-multiview-runwidget'))
+k=l.a(m.h(0,0))
+k.toString
+j=n.gL8()
+e=n.CW$
+if(e===$){m=l.a(m.h(0,0))
+m.toString
+d=new B.aec(A.az,m,c,B.aA(t.T))
+d.b4()
+d.aon(c,c,m)
+n.CW$!==$&&B.aI()
+n.CW$=d
+e=d}n.ahA(new B.PA(k,new B.aeX(p,q!=="light",o,c),j,e,c))
+n.Xz()},
 bnE(a){var s=null
 return B.dx(B.e3(B.b([B.dI(s,s,A.iG,s,s,s,s,s,s,s)],t.p),s,A.M,s,s,A.J,s,s,s,A.eza),s,new B.dc(new B.Ol(a,!0,s),s),B.xZ(B.b8h(a),new B.b62(),0))},
 b63(a,b){var s=null,r=B.z(b==="specialist"?"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \xb7 \u0623\u062e\u0635\u0627\u0626\u064a":"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \xb7 \u0645\u0634\u0631\u0641",s,s,s,s,s,s,s,s)
@@ -37713,10 +37714,12 @@ Te:function Te(a){this.a=a},
 aeb:function aeb(){this.c=this.a=null},
 aZg:function aZg(a){this.a=a},
 aZf:function aZf(){},
-aeX:function aeX(a,b,c){this.c=a
-this.d=b
-this.a=c},
-b00:function b00(){},
+aeX:function aeX(a,b,c,d){var _=this
+_.c=a
+_.d=b
+_.e=c
+_.a=d},
+b00:function b00(a){this.a=a},
 b5V:function b5V(){},
 a7J:function a7J(a){this.a=a},
 h9:function h9(a,b){this.a=a
@@ -140254,11 +140257,13 @@ $1(a){return A.erz},
 $S:298}
 B.aeX.prototype={
 G(a){var s=null,r=B.zt(s,s,A.Z,!0),q=B.zt(A.bq,s,A.Z,!0),p=this.d?A.bDA:A.eA9
-return new B.L7(this.c,new B.b00(),"Pioneers shots",r,q,p,!1,s)}}
+return new B.L7(this.c,new B.b00(this),"Pioneers shots",r,q,p,!1,s)}}
 B.b00.prototype={
-$2(a,b){$.C=B.O(a).ax.a===A.bq
+$2(a,b){var s
+$.C=B.O(a).ax.a===A.bq
+s=this.a.e?A.aK:A.ae
 b.toString
-return B.cZ(b,A.ae)},
+return B.cZ(b,s)},
 $S:754}
 B.b5V.prototype={
 $1(a){},
