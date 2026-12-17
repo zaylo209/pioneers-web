@@ -88,17 +88,26 @@
       // download stalls for good. Nothing here changes what the app does.
       setTimeout(function () { if (boot) slow.style.display = 'block'; }, 15000);
       setTimeout(function () { if (boot) retry.style.display = 'inline-block'; }, 45000);
-      var timer = setInterval(function () {
-        // The engine inserts its view, then a scene host once it draws.
-        var drawn = document.querySelector('flt-scene-host') ||
-                    document.querySelector('flutter-view flt-glass-pane > *');
-        if (!drawn) return;
-        clearInterval(timer);
+      var gone = false;
+      function hide() {
+        if (gone || !boot || !boot.parentNode) return;
+        gone = true;
         boot.style.opacity = '0';
-        setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 260);
-      }, 150);
+        setTimeout(function () {
+          if (boot.parentNode) boot.parentNode.removeChild(boot);
+        }, 260);
+      }
+      // The engine dispatches this once the first frame is on screen. The
+      // canvas check is a fallback in case the event is ever renamed.
+      window.addEventListener('flutter-first-frame', hide);
+      var timer = setInterval(function () {
+        if (document.querySelector('flt-glass-pane canvas')) {
+          clearInterval(timer);
+          hide();
+        }
+      }, 200);
       window.addEventListener('error', function (e) {
-        if (!boot || Date.now() - started < 3000) return;
+        if (gone || Date.now() - started < 3000) return;
         slow.textContent = 'حصلت مشكلة في التحميل. جرّب تحديث الصفحة.';
         slow.style.display = 'block';
         retry.style.display = 'inline-block';
