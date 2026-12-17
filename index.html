@@ -35,8 +35,76 @@
 
   <title>Pioneers Academy</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* Shown while the engine and the app code download. Without it the page is
+       plain white until Flutter's first frame, which on a phone can be a long
+       wait: the engine alone is a few megabytes. */
+    #boot {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: linear-gradient(160deg, #98BAD3 0%, #E0E9F0 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      z-index: 9999;
+      transition: opacity .25s ease;
+    }
+    #boot img { width: 96px; height: 96px; border-radius: 22px; }
+    #boot .t { color: #2E6C94; font-size: 17px; font-weight: 700; }
+    #boot .s { color: #52708A; font-size: 13px; }
+    #boot .spin {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 3px solid rgba(46,108,148,.25);
+      border-top-color: #2E6C94;
+      animation: bootspin .9s linear infinite;
+    }
+    #boot .slow { color: #52708A; font-size: 12px; display: none; }
+    #boot button {
+      display: none; margin-top: 4px; padding: 9px 18px; border: 0;
+      border-radius: 12px; background: #2E6C94; color: #fff; font-size: 14px;
+    }
+    @keyframes bootspin { to { transform: rotate(360deg); } }
+  </style>
 </head>
-<body>
+<body dir="rtl">
+  <div id="boot">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="t">بايونيرز أكاديمي</div>
+    <div class="spin"></div>
+    <div class="s">جار التحميل…</div>
+    <div class="slow" id="bootslow">النت بطيء شوية، استنى لحظة…</div>
+    <button id="bootretry" onclick="location.reload()">إعادة المحاولة</button>
+  </div>
+  <script>
+    (function () {
+      var boot = document.getElementById('boot');
+      var slow = document.getElementById('bootslow');
+      var retry = document.getElementById('bootretry');
+      var started = Date.now();
+      // Tell the visitor something after a while, and offer a way out if the
+      // download stalls for good. Nothing here changes what the app does.
+      setTimeout(function () { if (boot) slow.style.display = 'block'; }, 15000);
+      setTimeout(function () { if (boot) retry.style.display = 'inline-block'; }, 45000);
+      var timer = setInterval(function () {
+        // The engine inserts its view, then a scene host once it draws.
+        var drawn = document.querySelector('flt-scene-host') ||
+                    document.querySelector('flutter-view flt-glass-pane > *');
+        if (!drawn) return;
+        clearInterval(timer);
+        boot.style.opacity = '0';
+        setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 260);
+      }, 150);
+      window.addEventListener('error', function (e) {
+        if (!boot || Date.now() - started < 3000) return;
+        slow.textContent = 'حصلت مشكلة في التحميل. جرّب تحديث الصفحة.';
+        slow.style.display = 'block';
+        retry.style.display = 'inline-block';
+      });
+    })();
+  </script>
   <script src="compress.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
