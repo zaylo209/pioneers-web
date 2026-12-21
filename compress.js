@@ -304,8 +304,10 @@
             result.seconds = preparedSeconds;
             result.sourceBits = sourceBits;
             return decodeAudio(file).then(function (decoded) {
+                // The first rung is 480: it is the same quality the phone
+                // path produces, and starting at 720 made a browser export
+                // several times slower for a file it would shrink anyway.
                 var rungs = [
-                    { shortSide: 720, fps: 30, factor: 0.55, cap: 4000000, min: 180000, audio: 64000 },
                     { shortSide: 480, fps: 24, factor: 0.35, cap: 2200000, min: 100000, audio: 48000 },
                     { shortSide: 360, fps: 24, factor: 0.22, cap: 1200000, min: 60000, audio: 40000 }
                 ];
